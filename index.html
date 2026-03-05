@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Focus — Personal Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">focus.</span>
+      </div>
+
+      <div class="date-block">
+        <div class="date-day" id="dayName"></div>
+        <div class="date-full" id="dateDisplay"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-num" id="totalCount">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="doneCount">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" id="leftCount">0</span>
+          <span class="stat-label">Left</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Progress</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="done">Done</button>
+      </div>
+
+      <button class="clear-btn" id="clearDone">Clear Completed</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <header class="top-bar">
+        <div class="greeting" id="greeting">Good morning</div>
+        <div class="clock" id="clock">00:00</div>
+      </header>
+
+      <div class="hero-text">
+        <h1>Today's <em>Tasks</em></h1>
+        <p class="sub">Stay sharp. One task at a time.</p>
+      </div>
+
+      <!-- Add Task -->
+      <div class="add-row">
+        <div class="input-wrap">
+          <span class="input-icon">+</span>
+          <input type="text" id="taskInput" placeholder="What needs to be done?" maxlength="120"/>
+        </div>
+        <select id="prioritySelect">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button class="add-btn" id="addBtn">Add Task</button>
+      </div>
+
+      <!-- Task List -->
+      <ul class="task-list" id="taskList">
+        <!-- Tasks injected here -->
+      </ul>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">◎</div>
+        <p>Nothing here yet.<br/>Add your first task above.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
